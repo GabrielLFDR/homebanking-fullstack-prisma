@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// USUÁRIOS
+model Usuario {
+  id           Int     @id @default(autoincrement())
+  nome         String
+  email        String  @unique
+  senha_hash   String
+  numero_conta String  @unique
+  saldo        Float   @default(0.0)
+
+  transferencias_enviadas  Transacao[] @relation("Origem")
+  transferencias_recebidas Transacao[] @relation("Destino")
+}
+
+// TRANSAÇÕES
+model Transacao {
+  id               Int      @id @default(autoincrement())
+  valor            Float
+  data_transacao   DateTime @default(now()) // Grava o milissegundo exato sozinho!
+
+  conta_origem_id  Int
+  origem           Usuario  @relation("Origem", fields:[conta_origem_id], references: [id])
+
+  conta_destino_id Int
+  destino          Usuario  @relation("Destino", fields:[conta_destino_id], references: [id])
+}

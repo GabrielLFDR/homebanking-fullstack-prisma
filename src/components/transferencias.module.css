@@ -1,0 +1,52 @@
+.section {
+    padding: 2rem;
+    margin: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section h3 {
+    color: #004080;
+    margin-bottom: 1rem;
+}
+
+.section ul {
+    list-style-type: none;
+    padding: 0;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+.section li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.section li:last-child {
+    border-bottom: none;
+}
+
+.section button {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1rem;
+}
+
+.section button:hover {
+    background-color: #5a6268;
+}
+
+@media (max-width: 768px) {
+    .section {
+        margin: 0.5rem;
+        padding: 1rem;
+    }
+}
